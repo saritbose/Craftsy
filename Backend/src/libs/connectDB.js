@@ -1,4 +1,8 @@
 import mongoose from "mongoose";
+import dns from "node:dns/promises";
+if (process.env.NODE_ENV !== "production") {
+  dns.setServers(["1.1.1.1", "8.8.8.8"]);
+}
 
 // Connection to the DataBase MongoDb through Mongoose
 
